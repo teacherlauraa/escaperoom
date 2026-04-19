@@ -39,7 +39,6 @@
             text-transform: uppercase;
             margin: 0;
             letter-spacing: 5px;
-            text-shadow: 0 0 15px var(--neon-cyan);
         }
 
         .alert-text {
@@ -49,18 +48,11 @@
             text-transform: uppercase;
             margin-top: 5px;
             letter-spacing: 2px;
-            text-shadow: none; 
             animation: slowBlink 3s ease-in-out infinite;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 15px;
+            display: flex; justify-content: center; align-items: center; gap: 15px;
         }
 
-        @keyframes slowBlink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
+        @keyframes slowBlink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
 
         .room-container {
             position: relative;
@@ -73,27 +65,12 @@
             object-fit: contain; display: block;
         }
 
-        /* HOTSPOTS - COORDINATE AGGIORNATE */
-        .hotspot {
-            position: absolute;
-            cursor: pointer;
-            z-index: 10;
-            transition: all 0.3s ease;
-        }
-
-        /* PC: posizione confermata */
+        /* HOTSPOTS */
+        .hotspot { position: absolute; cursor: pointer; z-index: 10; transition: all 0.3s ease; }
         #pc-area { top: 18%; left: 53%; width: 14%; height: 23%; }
-        
-        /* FOGLIO: posizione confermata */
         #foglio-area { top: 51%; left: 17%; width: 9%; height: 11%; }
-        
-        /* CASSAFORTE: Spostata a destra di 1cm (27% -> 31%) */
         #cassaforte-area { top: 20.5%; left: 31%; width: 9%; height: 32%; }
-        
-        /* PORTFOLIO: posizione confermata */
         #portfolio-area { top: 18%; left: 77%; width: 16%; height: 38%; }
-        
-        /* PUZZLE: Spostato a destra di 1cm (37% -> 41%) */
         #cassetto-area { top: 58%; left: 41%; width: 26%; height: 28%; }
 
         .hotspot:hover {
@@ -102,7 +79,7 @@
             border-radius: 8px;
         }
 
-        /* MODALI MASSIMIZZATI */
+        /* MODALI */
         .overlay {
             display: none;
             position: fixed;
@@ -115,7 +92,7 @@
         .modal {
             display: none;
             position: fixed;
-            top: 2%; left: 2%;
+            top: 2vh; left: 2vw;
             width: 96vw; height: 96vh;
             background: #070f1e;
             border: 2px solid var(--neon-cyan);
@@ -129,28 +106,51 @@
         .modal.active, .overlay.active { display: flex; }
 
         .modal-header {
-            padding: 10px 25px;
-            background: rgba(0, 242, 255, 0.1);
+            padding: 0 15px;
+            background: rgba(0, 242, 255, 0.15);
             display: flex; justify-content: space-between; align-items: center;
             color: var(--neon-cyan); border-bottom: 1px solid var(--neon-cyan);
             font-weight: bold; flex-shrink: 0;
+            text-transform: uppercase;
+            height: 30px; 
+            font-size: 0.9rem;
+            z-index: 10;
         }
 
-        iframe { flex-grow: 1; width: 100%; height: 100%; border: none; background: white; }
+        /* AREA CONTENUTO MODALE */
+        .modal-content-wrapper {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden; /* Fondamentale per "tagliare" l'iframe */
+            background: white;
+        }
+
+        iframe { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            display: block;
+        }
+
+        /* TRUCCO PER TAGLIARE L'ALTO DEL PUZZLE */
+        .iframe-cut-top {
+            position: absolute;
+            top: -45px; /* Sposta il sito in su di circa 1cm e mezzo */
+            left: 0;
+            width: 100%;
+            height: calc(100% + 45px); /* Aumenta l'altezza per non lasciare buchi in basso */
+        }
 
         .close-btn {
             background: var(--neon-pink);
             color: white; border: none;
-            padding: 8px 20px; cursor: pointer;
-            font-weight: bold; border-radius: 4px;
+            padding: 2px 10px; cursor: pointer;
+            font-weight: bold; border-radius: 3px;
+            font-size: 0.8rem;
         }
 
-        #modal-cassaforte { 
-            width: 400px; height: auto; 
-            top: 50%; left: 50%; transform: translate(-50%, -50%); 
-        }
+        #modal-cassaforte { width: 400px; height: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); }
 
-        .instruction-text { color: var(--neon-cyan); font-size: 0.9rem; margin: 20px; text-align: center; text-transform: uppercase; font-weight: bold; }
         #safe-display { background: #000; color: var(--neon-cyan); font-family: 'Courier New', monospace; font-size: 2.5rem; text-align: center; padding: 15px; margin: 0 20px 20px 20px; border: 2px solid var(--neon-cyan); letter-spacing: 15px; }
         .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 0 20px 20px; }
         .key { background: rgba(0, 242, 255, 0.1); border: 1px solid var(--neon-cyan); color: var(--neon-cyan); padding: 20px; font-size: 1.4rem; cursor: pointer; border-radius: 5px; }
@@ -162,47 +162,45 @@
     <div class="header-status">
         <h1 class="main-title">CENTRAL COMMAND</h1>
         <div class="alert-text">
-            <span>⚠️</span>
-            SISTEMA COMPROMESSO: INSERIRE CODICI DI EMERGENZA
-            <span>⚠️</span>
+            <span>⚠️</span> SISTEMA COMPROMESSO: INSERIRE CODICI <span>⚠️</span>
         </div>
     </div>
 
     <div class="room-container">
         <img src="database.png" alt="Database HQ" class="background-img">
-        
-        <div class="hotspot" id="pc-area" title="PC" onclick="openModal('pc')"></div>
-        <div class="hotspot" id="foglio-area" title="FOGLIO" onclick="openModal('foglio')"></div>
-        <div class="hotspot" id="cassetto-area" title="PUZZLE" onclick="openModal('cassetto')"></div>
-        <div class="hotspot" id="portfolio-area" title="PORTFOLIO" onclick="openModal('portfolio')"></div>
+        <div class="hotspot" id="pc-area" title="COMPUTER" onclick="openModal('pc')"></div>
+        <div class="hotspot" id="foglio-area" title="QUADERNO" onclick="openModal('foglio')"></div>
+        <div class="hotspot" id="cassetto-area" title="MAPPA DIGITALE" onclick="openModal('cassetto')"></div>
+        <div class="hotspot" id="portfolio-area" title="CARTE D'IDENTITÀ" onclick="openModal('portfolio')"></div>
         <div class="hotspot" id="cassaforte-area" title="CASSAFORTE" onclick="openModal('cassaforte')"></div>
     </div>
 
     <div class="overlay" id="overlay" onclick="closeModal()"></div>
 
     <div id="modal-pc" class="modal">
-        <div class="modal-header"><span>TERMINALE QUIZ</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
-        <iframe src="https://teacherlauraa.github.io/quiz/"></iframe>
+        <div class="modal-header"><span>COMPUTER</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
+        <div class="modal-content-wrapper"><iframe src="https://teacherlauraa.github.io/quiz/"></iframe></div>
     </div>
 
     <div id="modal-foglio" class="modal">
-        <div class="modal-header"><span>NOTE CRUCIVERBA</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
-        <iframe src="https://teacherlauraa.github.io/cruciverba/"></iframe>
+        <div class="modal-header"><span>QUADERNO</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
+        <div class="modal-content-wrapper"><iframe src="https://teacherlauraa.github.io/cruciverba/"></iframe></div>
     </div>
 
     <div id="modal-cassetto" class="modal">
-        <div class="modal-header"><span>ARCHIVIO PUZZLE</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
-        <iframe src="https://teacherlauraa.github.io/puzzle/"></iframe>
+        <div class="modal-header"><span>MAPPA DIGITALE</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
+        <div class="modal-content-wrapper">
+            <iframe src="https://teacherlauraa.github.io/puzzle/" class="iframe-cut-top"></iframe>
+        </div>
     </div>
 
     <div id="modal-portfolio" class="modal">
-        <div class="modal-header"><span>DOSSIER IDENTITÀ</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
-        <iframe src="https://teacherlauraa.github.io/idcards/"></iframe>
+        <div class="modal-header"><span>CARTE D'IDENTITÀ</span><button class="close-btn" onclick="closeModal()">ESCI X</button></div>
+        <div class="modal-content-wrapper"><iframe src="https://teacherlauraa.github.io/idcards/"></iframe></div>
     </div>
 
     <div id="modal-cassaforte" class="modal">
-        <div class="modal-header"><span>SECURITY LOCK</span><button class="close-btn" onclick="closeModal()">X</button></div>
-        <p class="instruction-text">INSERISCI IL CODICE SEGRETO CON LA COMBINAZIONE CORRETTA</p>
+        <div class="modal-header"><span>CASSAFORTE</span><button class="close-btn" onclick="closeModal()">X</button></div>
         <div id="safe-display">____</div>
         <div class="keypad">
             <button class="key" onclick="pressKey('1')">1</button>
@@ -221,38 +219,22 @@
     </div>
 
     <script>
-        let currentInput = "";
-        const correctCombo = "1308";
-
         function openModal(id) {
             document.getElementById('modal-' + id).classList.add('active');
             document.getElementById('overlay').classList.add('active');
-            if(id === 'cassaforte') clearSafe();
         }
-
         function closeModal() {
             document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
             document.getElementById('overlay').classList.remove('active');
         }
-
-        function pressKey(num) {
-            if (currentInput.length < 4) { currentInput += num; updateDisplay(); }
-        }
-
+        let currentInput = "";
+        const correctCombo = "1308";
+        function pressKey(num) { if (currentInput.length < 4) { currentInput += num; updateDisplay(); } }
         function clearSafe() { currentInput = ""; updateDisplay(); }
-
-        function updateDisplay() {
-            document.getElementById('safe-display').innerText = currentInput.padEnd(4, "_");
-        }
-
+        function updateDisplay() { document.getElementById('safe-display').innerText = currentInput.padEnd(4, "_"); }
         function checkCombo() {
-            if (currentInput === correctCombo) {
-                alert("🔓 ACCESSO AUTORIZZATO!\nCombinazione corretta.");
-                closeModal();
-            } else {
-                alert("❌ CODICE ERRATO!");
-                clearSafe();
-            }
+            if (currentInput === correctCombo) { alert("🔓 ACCESSO AUTORIZZATO!"); closeModal(); }
+            else { alert("❌ CODICE ERRATO!"); clearSafe(); }
         }
     </script>
 </body>
